@@ -1,11 +1,20 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
-import { RefreshCw, Copy } from "lucide-vue-next";
+import {
+  RefreshCw,
+  Copy,
+  Undo2,
+  Redo2,
+  History as HistoryIcon,
+} from "lucide-vue-next";
 import ColorCard from "./ColorCard.vue";
 
 const colors = ref([]);
 const lockedColors = ref([]);
 const paletteType = ref("Random");
+
+const history = ref([]);
+const historyIndex = ref(-1);
 
 const paletteTypes = [
   "Random",
@@ -93,6 +102,8 @@ function generatePalette() {
   colors.value = newColors.map((color, index) => {
     return lockedColors.value[index] ? colors.value[index] : color;
   });
+
+  saveHistory();
 }
 
 // let toastTimer = null;
@@ -106,7 +117,7 @@ function showToast(message, background = colors.value[0]) {
   toastItems.value.push({
     id,
     message,
-    background
+    background,
   });
 
   const timer = setTimeout(() => {
@@ -120,9 +131,7 @@ function removeToast(id) {
   clearTimeout(toastTimers.get(id));
   toastTimers.delete(id);
 
-  toastItems.value = toastItems.value.filter(
-    toast => toast.id !== id
-  );
+  toastItems.value = toastItems.value.filter((toast) => toast.id !== id);
 }
 
 // toggle the lock state of a color
@@ -130,6 +139,7 @@ function toggleLock(index) {
   lockedColors.value[index] = !lockedColors.value[index];
 
   const color = colors.value[index];
+  saveHistory();
 
   if (lockedColors.value[index]) {
     showToast(`${color} Locked!`, color);
@@ -168,6 +178,48 @@ function handleKeyboard(event) {
   }
 }
 
+// save the current palette state to history
+function saveHistory() {
+  // Remove future history if a new palette is generated after Undo
+  history.value = history.value.slice(0, historyIndex.value + 1);
+
+  history.value.push({
+    colors: [...colors.value],
+    lockedColors: [...lockedColors.value],
+    paletteType: paletteType.value,
+  });
+
+  // Keep maximum 50 snapshots
+  if (history.value.length > 50) {
+    history.value.shift();
+  }
+
+  historyIndex.value = history.value.length - 1;
+}
+
+// restore a palette state from history
+function restoreHistory(index) {
+  const snapshot = history.value[index];
+
+  if (!snapshot) return;
+  colors.value = [...snapshot.colors];
+  lockedColors.value = [...snapshot.lockedColors];
+  paletteType.value = snapshot.paletteType;
+  historyIndex.value = index;
+}
+
+function undoPalette() {
+  if (historyIndex.value > 0) {
+    restoreHistory(historyIndex.value - 1);
+  }
+}
+
+function redoPalette() {
+  if (historyIndex.value < history.value.length - 1) {
+    restoreHistory(historyIndex.value + 1);
+  }
+}
+
 onMounted(() => {
   generatePalette();
   window.addEventListener("keydown", handleKeyboard);
@@ -176,7 +228,7 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener("keydown", handleKeyboard);
 
-  toastTimers.forEach(timer => clearTimeout(timer));
+  toastTimers.forEach((timer) => clearTimeout(timer));
   toastTimers.clear();
 });
 </script>
@@ -193,6 +245,27 @@ onUnmounted(() => {
         <RefreshCw :size="18" />
         Generate
       </button>
+    </div>
+
+    <!-- History Toolbar -->
+    <div class="history-toolbar">
+      <div class="history-actions">
+        <button @click="undoPalette" :disabled="historyIndex <= 0" title="Undo">
+          <Undo2 :size="17" />
+          Undo
+        </button>
+
+        <button
+          @click="redoPalette"
+          :disabled="historyIndex >= history.length - 1"
+          title="Redo"
+        >
+          <Redo2 :size="17" />
+          Redo
+        </button>
+      </div>
+
+      <span> {{ historyIndex + 1 }} / {{ history.length }} palettes </span>
     </div>
 
     <div class="palette-selector">
@@ -218,6 +291,34 @@ onUnmounted(() => {
         @toggle-lock="toggleLock(index)"
         @copy="copyColor(color)"
       />
+    </div>
+
+    <div class="history-section">
+      <h3>
+        <HistoryIcon :size="18" />
+        Palette History
+      </h3>
+
+      <div class="history-list">
+        <button
+          v-for="(snapshot, index) in history"
+          :key="index"
+          class="history-item"
+          :class="{ active: historyIndex === index }"
+          @click="restoreHistory(index)"
+          :title="`Palette ${index + 1}`"
+        >
+          <div class="history-colors">
+            <span
+              v-for="(color, i) in snapshot.colors"
+              :key="i"
+              :style="{ backgroundColor: color }"
+            ></span>
+          </div>
+
+          <small>Palette {{ index + 1 }}</small>
+        </button>
+      </div>
     </div>
 
     <div class="css-export">
@@ -257,21 +358,17 @@ onUnmounted(() => {
     </div>
   </Transition> -->
 
-  <TransitionGroup
-  name="toast"
-  tag="div"
-  class="toast-container"
->
-  <div
-    v-for="toast in toastItems"
-    :key="toast.id"
-    class="toast-notification"
-    :style="{ backgroundColor: toast.background }"
-    role="status"
-    aria-live="polite"
-  >
-    <span class="toast-icon">✓</span>
-    {{ toast.message }}
-  </div>
-</TransitionGroup>
+  <TransitionGroup name="toast" tag="div" class="toast-container">
+    <div
+      v-for="toast in toastItems"
+      :key="toast.id"
+      class="toast-notification"
+      :style="{ backgroundColor: toast.background }"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="toast-icon">✓</span>
+      {{ toast.message }}
+    </div>
+  </TransitionGroup>
 </template>
