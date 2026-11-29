@@ -41,6 +41,12 @@ main {
   margin-top: 8px;
 }
 
+.generator-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .generate-btn {
   display: flex;
   align-items: center;
@@ -430,6 +436,140 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+
+
+.live-preview {
+  margin-top: 40px;
+}
+
+.live-preview h2 {
+  margin-bottom: 16px;
+}
+
+.preview-page {
+  background: var(--c1);
+  color: var(--c5);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.preview-navbar {
+  background: var(--c2);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.preview-navbar h3 {
+  margin: 0;
+}
+
+.preview-navbar div {
+  display: flex;
+  gap: 18px;
+}
+
+.preview-navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.preview-hero {
+  text-align: center;
+  padding: 55px 15px;
+}
+
+.preview-hero span {
+  color: var(--c4);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.preview-hero h1 {
+  margin: 12px 0;
+  font-size: clamp(25px, 4vw, 42px);
+}
+
+.preview-hero p {
+  max-width: 450px;
+  margin: 0 auto 22px;
+  line-height: 1.6;
+}
+
+.preview-hero button {
+  background: var(--c3);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.preview-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.preview-cards article {
+  background: var(--c2);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.card-icon {
+  font-size: 25px;
+}
+
+.preview-cards h3 {
+  margin: 12px 0 8px;
+}
+
+.preview-cards p {
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .preview-navbar {
+    flex-direction: column;
+  }
+
+  .preview-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preview-toggle {
+  background: #6c63ff;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  /* background: #ff6b4a; */
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.preview-toggle:hover {
+  opacity: 0.85;
+}
 
 @media (max-width: 480px) {
   .toast-container {

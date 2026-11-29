@@ -8,6 +8,7 @@ import {
   History as HistoryIcon,
 } from "lucide-vue-next";
 import ColorCard from "./ColorCard.vue";
+import LivePreview from "./LivePreview.vue";
 
 const colors = ref([]);
 const lockedColors = ref([]);
@@ -15,6 +16,8 @@ const paletteType = ref("Random");
 
 const history = ref([]);
 const historyIndex = ref(-1);
+
+const showPreview = ref(false);
 
 const paletteTypes = [
   "Random",
@@ -241,10 +244,16 @@ onUnmounted(() => {
         <p>Discover your next color combination.</p>
       </div>
 
-      <button class="generate-btn" @click="generatePalette">
-        <RefreshCw :size="18" />
-        Generate
-      </button>
+      <div class="generator-actions">
+        <button class="preview-toggle" @click="showPreview = !showPreview">
+          {{ showPreview ? "Hide Preview" : "Show Live Preview" }}
+        </button>
+  
+        <button class="generate-btn" @click="generatePalette">
+          <RefreshCw :size="18" />
+          Generate
+        </button>
+      </div>
     </div>
 
     <!-- History Toolbar -->
@@ -293,6 +302,9 @@ onUnmounted(() => {
       />
     </div>
 
+    <!-- Live Preview -->
+
+    <LivePreview v-if="showPreview" :colors="colors" />
     <div class="history-section">
       <h3>
         <HistoryIcon :size="18" />
