@@ -11,6 +11,7 @@ import {
 import ColorCard from "./ColorCard.vue";
 import LivePreview from "./LivePreview.vue";
 
+// Share the current palette via URL
 async function sharePalette() {
   const url = new URL(window.location.href);
 
@@ -21,6 +22,44 @@ async function sharePalette() {
 
   showToast("Palette link copied!");
 }
+
+
+function loadSharedPalette() {
+  const params = new URLSearchParams(window.location.search);
+
+  const sharedColors = params.get("colors")?.split(",");
+  const sharedType = params.get("type");
+
+  const validTypes = [
+    "Random",
+    "Monochrome",
+    "Analogous",
+    "Complementary",
+    "Triadic"
+  ];
+
+  // Validate shared colors
+  const isValidPalette =
+    sharedColors?.length === 5 &&
+    sharedColors.every(color => /^#[0-9A-Fa-f]{6}$/.test(color));
+
+  if (!isValidPalette) {
+    return false;
+  }
+
+  colors.value = sharedColors.map(color => color.toUpperCase());
+
+  if (validTypes.includes(sharedType)) {
+    paletteType.value = sharedType;
+  }
+
+  lockedColors.value = Array(5).fill(false);
+
+  saveHistory();
+
+  return true;
+}
+
 
 const colors = ref([]);
 const lockedColors = ref([]);
@@ -236,7 +275,14 @@ function redoPalette() {
 }
 
 onMounted(() => {
-  generatePalette();
+  // generatePalette();
+  const loaded = loadSharedPalette();
+
+  if (!loaded) {
+    generatePalette();
+  }
+
+  // window.addEventListener("keydown", handleKeyboard);
   window.addEventListener("keydown", handleKeyboard);
 });
 
