@@ -1,5 +1,41 @@
-# Vue 3 + Vite
+# Color Palette Generator
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A Vue 3 and Vite color palette studio for generating, organizing, sharing, and exporting coordinated color palettes.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Features
+
+- Five palette modes: random, monochrome, analogous, complementary, and triadic
+- Lock individual colors while generating new combinations
+- Copy individual HEX values or export the palette as CSS custom properties
+- Undo and redo palette changes with up to 50 saved states
+- Browse, restore, and regenerate palette history
+- Share palettes through URL query parameters
+- Keyboard shortcut: press `Space` to generate a palette
+- Toggleable live preview with configurable role-to-color mappings
+- Toast notifications for copy, lock, unlock, and sharing actions
+
+## Tech Stack
+
+- Vue 3 Composition API
+- Vite
+- Lucide Vue icons
+- HTML, CSS, and JavaScript
+
+## Prerequisites
+
+- Node.js 20.19+ or 22.12+
+- npm
+
+## Project Structure
+
+```text
+src/
+├── App.vue
+├── main.js
+├── style.css
+├── livePreview.css
+└── components/
+    ├── PaletteGenerator.vue
+    ├── ColorCard.vue
+    └── LivePreview.vue
+```
