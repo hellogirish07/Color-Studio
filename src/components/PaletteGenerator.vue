@@ -6,9 +6,21 @@ import {
   Undo2,
   Redo2,
   History as HistoryIcon,
+  Share2,
 } from "lucide-vue-next";
 import ColorCard from "./ColorCard.vue";
 import LivePreview from "./LivePreview.vue";
+
+async function sharePalette() {
+  const url = new URL(window.location.href);
+
+  url.searchParams.set("colors", colors.value.join(","));
+  url.searchParams.set("type", paletteType.value);
+
+  await navigator.clipboard.writeText(url.toString());
+
+  showToast("Palette link copied!");
+}
 
 const colors = ref([]);
 const lockedColors = ref([]);
@@ -248,10 +260,15 @@ onUnmounted(() => {
         <button class="preview-toggle" @click="showPreview = !showPreview">
           {{ showPreview ? "Hide Preview" : "Show Live Preview" }}
         </button>
-  
+
         <button class="generate-btn" @click="generatePalette">
           <RefreshCw :size="18" />
           Generate
+        </button>
+
+        <button class="share-btn" @click="sharePalette">
+          <Share2 :size="18" />
+          <span>Share Palette</span>
         </button>
       </div>
     </div>

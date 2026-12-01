@@ -725,6 +725,38 @@ button:focus-visible {
 }
 
 
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7065e8, #5548c9);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.share-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(100, 85, 220, 0.3);
+}
+
+.share-btn:active {
+  transform: translateY(0);
+}
+
+.share-btn:focus-visible {
+  outline: 2px solid #a99fff;
+  outline-offset: 3px;
+}
+
+
+
 @media (max-width: 800px) {
   .palette-grid {
     grid-template-columns: repeat(2, 1fr);
