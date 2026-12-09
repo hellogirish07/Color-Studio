@@ -307,14 +307,30 @@ onMounted(() => {
 
   // window.addEventListener("keydown", handleKeyboard);
   window.addEventListener("keydown", handleKeyboard);
+  window.addEventListener("keydown", handleKeyboardShortcuts);
 });
 
 onUnmounted(() => {
   window.removeEventListener("keydown", handleKeyboard);
+  window.removeEventListener("keydown", handleKeyboardShortcuts);
 
   toastTimers.forEach((timer) => clearTimeout(timer));
   toastTimers.clear();
 });
+
+const handleKeyboardShortcuts = (event) => {
+  // Ctrl + Z → Undo
+  if (event.ctrlKey && event.key.toLowerCase() === "z") {
+    event.preventDefault();
+    undoPalette();
+  }
+
+  // Ctrl + Y → Redo
+  if (event.ctrlKey && event.key.toLowerCase() === "y") {
+    event.preventDefault();
+    redoPalette();
+  }
+};
 </script>
 
 <template>
