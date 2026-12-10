@@ -1,0 +1,132 @@
+.css-export-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.css-export {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  padding: 24px;
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.css-export-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.css-export-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.css-export-header p {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.css-export-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.css-export-copy,
+.css-export-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.css-export-copy {
+  padding: 11px 16px;
+  background: #6c63ff;
+}
+
+.css-export-copy:hover {
+  background: #5548c9;
+}
+
+.css-export-close {
+  padding: 8px;
+  background: #383838;
+}
+
+.css-export-close:hover {
+  background: #505050;
+}
+
+.css-export-popup-enter-active,
+.css-export-popup-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.css-export-popup-enter-from,
+.css-export-popup-leave-to {
+  opacity: 0;
+}
+
+.css-export-popup-enter-active .css-export,
+.css-export-popup-leave-active .css-export {
+  transition: transform 0.2s ease;
+}
+
+.css-export-popup-enter-from .css-export,
+.css-export-popup-leave-to .css-export {
+  transform: scale(0.94);
+}
+
+.css-export pre {
+  max-height: 60vh;
+  overflow: auto;
+  background: #333;
+  color: #f4f4f4;
+  padding: 20px;
+  border: 1px solid #484848;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.css-export button:focus-visible {
+  outline: 3px solid #6c63ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .css-export {
+    padding: 16px;
+  }
+
+  .css-export-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .css-export-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

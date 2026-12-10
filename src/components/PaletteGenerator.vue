@@ -1,19 +1,15 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
-import {
-  RefreshCw,
-  Copy,
-  Undo2,
-  Redo2,
-  History as HistoryIcon,
-  Share2,
-} from "lucide-vue-next";
+import { RefreshCw, Share2, Eye, EyeOff, Copy } from "lucide-vue-next";
 
-import { X, MessageCircle, Send, Facebook } from "lucide-vue-next";
 import ColorCard from "./ColorCard.vue";
 import LivePreview from "./LivePreview.vue";
+import PaletteHistory from "./PaletteHistory.vue";
+import SharePalette from "./SharePalette.vue";
+import CSSExport from "./CSSExport.vue";
 
 const showSharePanel = ref(false);
+const showCSSExport = ref(false);
 
 const shareUrl = computed(() => {
   const url = new URL(window.location.href);
@@ -27,20 +23,6 @@ const shareUrl = computed(() => {
 async function copyShareLink() {
   await navigator.clipboard.writeText(shareUrl.value);
   showToast("Share link copied!");
-}
-
-function shareOn(platform) {
-  const link = encodeURIComponent(shareUrl.value);
-  const message = encodeURIComponent("Check out my color palette!");
-
-  const shareLinks = {
-    whatsapp: `https://wa.me/?text=${message}%20${link}`,
-    telegram: `https://t.me/share/url?url=${link}&text=${message}`,
-    facebook: `https://www.facebook.com/sharer/sharer.php?u=${link}`,
-    x: `https://twitter.com/intent/tweet?text=${message}&url=${link}`,
-  };
-
-  window.open(shareLinks[platform], "_blank", "noopener,noreferrer");
 }
 
 // Share the current palette via URL
@@ -342,116 +324,55 @@ const handleKeyboardShortcuts = (event) => {
       </div>
 
       <div class="generator-actions">
-        <button class="preview-toggle" @click="showPreview = !showPreview">
+        <button
+          class="generator-action-btn preview-toggle"
+          @click="showPreview = !showPreview"
+        >
+          <span v-if="showPreview">
+            <EyeOff :size="18" />
+          </span>
+          <span v-else>
+            <Eye :size="18" />
+          </span>
           {{ showPreview ? "Hide Preview" : "Show Live Preview" }}
         </button>
 
-        <button class="generate-btn" @click="generatePalette">
+        <button
+          class="generator-action-btn generate-btn"
+          @click="generatePalette"
+        >
           <RefreshCw :size="18" />
           Generate
         </button>
 
-        <button class="share-btn" @click="sharePalette">
+        <button
+          class="generator-action-btn css-export-toggle"
+          @click="showCSSExport = !showCSSExport"
+          :aria-expanded="showCSSExport"
+        >
+          <Copy v-if="!showCSSExport" :size="18" />
+          <EyeOff v-else :size="18" />
+          {{ showCSSExport ? "Hide CSS" : "Copy CSS" }}
+        </button>
+
+        <button
+          class="generator-action-btn share-btn"
+          @click="sharePalette"
+          aria-label="Share palette"
+          title="Share palette"
+        >
           <Share2 :size="18" />
           <span>Share Palette</span>
         </button>
       </div>
     </div>
 
-    <Transition name="share-popup">
-      <div
-        v-if="showSharePanel"
-        class="share-overlay"
-        @click.self="showSharePanel = false"
-      >
-        <div class="share-popup">
-          <div class="share-popup-header">
-            <h3>Share Palette</h3>
-
-            <button
-              class="share-close"
-              @click="showSharePanel = false"
-              aria-label="Close share panel"
-            >
-              <X :size="18" />
-            </button>
-          </div>
-
-          <p>Share your color palette with others.</p>
-
-          <div class="share-link-box">
-            <input type="text" :value="shareUrl" readonly />
-
-            <button @click="copyShareLink" title="Copy link">
-              <Copy :size="17" />
-            </button>
-          </div>
-
-          <div class="share-divider">
-            <span>Share via</span>
-          </div>
-
-          <div class="social-share">
-            <button
-              class="social-btn whatsapp"
-              @click="shareOn('whatsapp')"
-              aria-label="Share on WhatsApp"
-              title="WhatsApp"
-            >
-              <MessageCircle />
-            </button>
-
-            <button
-              class="social-btn telegram"
-              @click="shareOn('telegram')"
-              aria-label="Share on Telegram"
-              title="Telegram"
-            >
-              <Send />
-            </button>
-
-            <button
-              class="social-btn facebook"
-              @click="shareOn('facebook')"
-              aria-label="Share on Facebook"
-              title="Facebook"
-            >
-              <Facebook />
-            </button>
-
-            <button
-              class="social-btn x-social"
-              @click="shareOn('x')"
-              aria-label="Share on X"
-              title="X"
-            >
-              𝕏
-            </button>
-          </div>
-        </div>
-      </div>
-    </Transition>
-
-    <!-- History Toolbar -->
-    <div class="history-toolbar">
-      <div class="history-actions">
-        <button @click="undoPalette" :disabled="historyIndex <= 0" title="Undo">
-          <Undo2 :size="17" />
-          Undo
-        </button>
-
-        <button
-          @click="redoPalette"
-          :disabled="historyIndex >= history.length - 1"
-          title="Redo"
-        >
-          <Redo2 :size="17" />
-          Redo
-        </button>
-      </div>
-
-      <span> {{ historyIndex + 1 }} / {{ history.length }} palettes </span>
-    </div>
+    <SharePalette
+      :open="showSharePanel"
+      :share-url="shareUrl"
+      @close="showSharePanel = false"
+      @copy-link="copyShareLink"
+    />
 
     <div class="palette-selector">
       <button
@@ -478,57 +399,24 @@ const handleKeyboardShortcuts = (event) => {
       />
     </div>
 
+    <PaletteHistory
+      :history="history"
+      :history-index="historyIndex"
+      @undo="undoPalette"
+      @redo="redoPalette"
+      @restore="restoreHistory"
+    />
+
     <!-- Live Preview -->
-
     <LivePreview v-if="showPreview" :colors="colors" />
-    <div class="history-section">
-      <h3>
-        <HistoryIcon :size="18" />
-        Palette History
-      </h3>
-
-      <div class="history-list">
-        <button
-          v-for="(snapshot, index) in history"
-          :key="index"
-          class="history-item"
-          :class="{ active: historyIndex === index }"
-          @click="restoreHistory(index)"
-          :title="`Palette ${index + 1}`"
-        >
-          <div class="history-colors">
-            <span
-              v-for="(color, i) in snapshot.colors"
-              :key="i"
-              :style="{ backgroundColor: color }"
-            ></span>
-          </div>
-
-          <small>Palette {{ index + 1 }}</small>
-        </button>
-      </div>
-    </div>
-
-    <div class="css-export">
-      <div class="css-export-header">
-        <div>
-          <h3>CSS Variables</h3>
-          <p>Copy your palette as CSS custom properties.</p>
-        </div>
-
-        <button @click="copyCSS">
-          <Copy :size="16" />
-          Copy CSS
-        </button>
-      </div>
-
-      <pre><code>:root {
-<span
-  v-for="(color, index) in colors"
-  :key="index"
->  --color-{{ index + 1 }}: {{ color }};
-</span>}</code></pre>
-    </div>
+    <Transition name="css-export-popup">
+      <CSSExport
+        v-if="showCSSExport"
+        :colors="colors"
+        @close="showCSSExport = false"
+        @copy="copyCSS"
+      />
+    </Transition>
 
     <p class="keyboard-hint">Press SPACE to generate a new palette</p>
   </section>

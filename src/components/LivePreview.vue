@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from "vue";
 import { ChevronDown, ChevronUp } from "lucide-vue-next";
-// import "./LivePreview.css";
+import "./LivePreview.css";
 
 const showColorMapping = ref(true);
 

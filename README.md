@@ -33,9 +33,16 @@ src/
 ├── App.vue
 ├── main.js
 ├── style.css
-├── livePreview.css
 └── components/
     ├── PaletteGenerator.vue
+    ├── PaletteHistory.vue
+    ├── PaletteHistory.css
+    ├── SharePalette.vue
+    ├── SharePalette.css
+    ├── CSSExport.vue
+    ├── CSSExport.css
     ├── ColorCard.vue
-    └── LivePreview.vue
+    ├── ColorCard.css
+    ├── LivePreview.vue
+    └── LivePreview.css
 ```
