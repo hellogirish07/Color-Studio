@@ -327,6 +327,8 @@ const handleKeyboardShortcuts = (event) => {
         <button
           class="generator-action-btn preview-toggle"
           @click="showPreview = !showPreview"
+          :aria-label="showPreview ? 'Hide live preview' : 'Show live preview'"
+          :title="showPreview ? 'Hide live preview' : 'Show live preview'"
         >
           <span v-if="showPreview">
             <EyeOff :size="18" />
@@ -334,25 +336,33 @@ const handleKeyboardShortcuts = (event) => {
           <span v-else>
             <Eye :size="18" />
           </span>
-          {{ showPreview ? "Hide Preview" : "Show Live Preview" }}
+          <span class="generator-action-label">
+            {{ showPreview ? "Hide Preview" : "Show Live Preview" }}
+          </span>
         </button>
 
         <button
           class="generator-action-btn generate-btn"
           @click="generatePalette"
+          aria-label="Generate palette"
+          title="Generate palette"
         >
           <RefreshCw :size="18" />
-          Generate
+          <span class="generator-action-label">Generate</span>
         </button>
 
         <button
           class="generator-action-btn css-export-toggle"
           @click="showCSSExport = !showCSSExport"
           :aria-expanded="showCSSExport"
+          :aria-label="showCSSExport ? 'Hide CSS export' : 'Show CSS export'"
+          :title="showCSSExport ? 'Hide CSS export' : 'Show CSS export'"
         >
           <Copy v-if="!showCSSExport" :size="18" />
           <EyeOff v-else :size="18" />
-          {{ showCSSExport ? "Hide CSS" : "Copy CSS" }}
+          <span class="generator-action-label">
+            {{ showCSSExport ? "Hide CSS" : "Copy CSS" }}
+          </span>
         </button>
 
         <button
@@ -362,7 +372,7 @@ const handleKeyboardShortcuts = (event) => {
           title="Share palette"
         >
           <Share2 :size="18" />
-          <span>Share Palette</span>
+          <span class="generator-action-label">Share Palette</span>
         </button>
       </div>
     </div>

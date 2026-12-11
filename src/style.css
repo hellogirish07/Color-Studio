@@ -230,7 +230,15 @@ button:focus-visible {
   }
 
   .generator-action-btn {
-    flex: 1 1 auto;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+  }
+
+  .generator-action-label {
+    display: none;
   }
 
   .palette-grid {
