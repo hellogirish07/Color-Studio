@@ -1,6 +1,18 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
-import { RefreshCw, Share2, Eye, EyeOff, Copy } from "lucide-vue-next";
+import {
+  RefreshCw,
+  Share2,
+  Eye,
+  EyeOff,
+  Copy,
+  Shuffle,
+  Circle,
+  Blend,
+  Contrast,
+  Triangle,
+} from "lucide-vue-next";
+import appLogo from "../assets/app-logo.png";
 
 import ColorCard from "./ColorCard.vue";
 import LivePreview from "./LivePreview.vue";
@@ -70,6 +82,14 @@ const colors = ref([]);
 const lockedColors = ref([]);
 const paletteType = ref("Random");
 
+const backgroundStyle = computed(() => ({
+  "--palette-color-1": colors.value[0] || "#ff6b4a",
+  "--palette-color-2": colors.value[1] || "#6c63ff",
+  "--palette-color-3": colors.value[2] || "#96d6a5",
+  "--palette-color-4": colors.value[3] || "#a8199c",
+  "--palette-color-5": colors.value[4] || "#0b60ce",
+}));
+
 const history = ref([]);
 const historyIndex = ref(-1);
 
@@ -82,6 +102,14 @@ const paletteTypes = [
   "Complementary",
   "Triadic",
 ];
+
+const paletteTypeIcons = {
+  Random: Shuffle,
+  Monochrome: Circle,
+  Analogous: Blend,
+  Complementary: Contrast,
+  Triadic: Triangle,
+};
 
 // generate a random HEX color
 function randomColor() {
@@ -316,11 +344,20 @@ const handleKeyboardShortcuts = (event) => {
 </script>
 
 <template>
+  <div
+    class="app-background"
+    :style="backgroundStyle"
+    aria-hidden="true"
+  ></div>
+
   <section class="generator">
     <div class="generator-header">
-      <div>
-        <h1>Color Studio</h1>
-        <p>Discover your next color combination.</p>
+      <div class="generator-brand">
+        <img class="generator-logo" :src="appLogo" alt="" />
+        <div>
+          <h1>Color Studio</h1>
+          <p>Discover your next color combination.</p>
+        </div>
       </div>
 
       <div class="generator-actions">
@@ -340,17 +377,7 @@ const handleKeyboardShortcuts = (event) => {
             {{ showPreview ? "Hide Preview" : "Show Live Preview" }}
           </span>
         </button>
-
-        <button
-          class="generator-action-btn generate-btn"
-          @click="generatePalette"
-          aria-label="Generate palette"
-          title="Generate palette"
-        >
-          <RefreshCw :size="18" />
-          <span class="generator-action-label">Generate</span>
-        </button>
-
+        
         <button
           class="generator-action-btn css-export-toggle"
           @click="showCSSExport = !showCSSExport"
@@ -374,6 +401,16 @@ const handleKeyboardShortcuts = (event) => {
           <Share2 :size="18" />
           <span class="generator-action-label">Share Palette</span>
         </button>
+
+        <button
+          class="generator-action-btn generate-btn"
+          @click="generatePalette"
+          aria-label="Generate palette"
+          title="Generate palette"
+        >
+          <RefreshCw :size="18" />
+          <span class="generator-action-label">Generate</span>
+        </button>
       </div>
     </div>
 
@@ -394,6 +431,11 @@ const handleKeyboardShortcuts = (event) => {
           generatePalette();
         "
       >
+        <component
+          :is="paletteTypeIcons[type]"
+          :size="16"
+          aria-hidden="true"
+        />
         {{ type }}
       </button>
     </div>

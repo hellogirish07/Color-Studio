@@ -9,12 +9,53 @@
 body {
   font-family: 'Inter', sans-serif;
   background: #fff8f0;
+  /* background: #1E2026; */
   color: #242424;
+  /* background-color: #16181d;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(45, 105, 227, 0.08) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(217, 66, 165, 0.06) 0px, transparent 48%),
+    linear-gradient(180deg, #1b1e24 0%, #14161a 100%); */
+  
+  
 }
 
 main {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
   padding: 60px 6%;
+}
+
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #fff8f0;
+  background:
+    radial-gradient(
+      ellipse at 8% 8%,
+      color-mix(in srgb, var(--palette-color-1) 18%, transparent),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 92% 10%,
+      color-mix(in srgb, var(--palette-color-2) 16%, transparent),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 88%,
+      color-mix(in srgb, var(--palette-color-4) 14%, transparent),
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--palette-color-3) 7%, #fff8f0),
+      #fff8f0 52%,
+      color-mix(in srgb, var(--palette-color-5) 7%, #fff8f0)
+    );
+  transition: background 500ms ease;
 }
 
 button:focus-visible {
@@ -35,14 +76,30 @@ button:focus-visible {
   gap: 20px;
 }
 
+.generator-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.generator-logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
 .generator-header h1 {
   font-size: 36px;
   font-weight: 800;
+  /* color: white; */
 }
 
 .generator-header p {
   color: #777;
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .generator-actions {
@@ -55,18 +112,20 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  background: white;
   gap: 8px;
   min-height: 42px;
   padding: 0 16px;
-  border: 1px solid transparent;
+  border: 1px solid #e5ded8;
   border-radius: 10px;
-  color: white;
+  /* color: white; */
   font-size: 14px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   transition:
+  all 0.2s ease,
     background 0.2s ease,
     box-shadow 0.2s ease,
     transform 0.2s ease;
@@ -74,6 +133,10 @@ button:focus-visible {
 
 .generator-action-btn:hover {
   transform: translateY(-2px);
+  border-color: #ff6b4a;
+  /* color: #ff6b4a; */
+  background: #ffe2d9;
+  box-shadow: 0 6px 18px rgba(100, 85, 220, 0.3);
 }
 
 .generator-action-btn:active {
@@ -82,34 +145,12 @@ button:focus-visible {
 
 .generate-btn {
   background: #ff6b4a;
+  color: white;
 }
 
 .generate-btn:hover {
   background: #e95232;
-}
-
-.preview-toggle {
-  background: #6c63ff;
-}
-
-.preview-toggle:hover {
-  background: #5b52e8;
-}
-
-.share-btn {
-  background: linear-gradient(135deg, #7065e8, #5548c9);
-}
-
-.share-btn:hover {
-  box-shadow: 0 6px 18px rgba(100, 85, 220, 0.3);
-}
-
-.css-export-toggle {
-  background: #292929;
-}
-
-.css-export-toggle:hover {
-  background: #3a3a3a;
+  color: white;
 }
 
 .palette-selector {
@@ -120,6 +161,9 @@ button:focus-visible {
 }
 
 .palette-selector button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 10px 18px;
   border: 1px solid #e5ded8;
   background: white;
@@ -132,7 +176,8 @@ button:focus-visible {
 
 .palette-selector button:hover {
   border-color: #ff6b4a;
-  color: #ff6b4a;
+  /* color: #ff6b4a; */
+  background: #ffe2d9;
 }
 
 .palette-selector button.active {
