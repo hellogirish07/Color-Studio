@@ -1,7 +1,7 @@
 .color-card {
   overflow: hidden;
   background: white;
-  border-radius: 16px;
+  border-radius: 24px;
   border: 1px solid #eee;
   transition: 0.2s;
 }
@@ -9,37 +9,56 @@
 .color-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px #00000012;
+  border-color: #ff6b4a;
 }
 
 .color-preview {
+  position: relative;
   height: 200px;
 }
 
 .color-info {
+  min-height: 62px;
   padding: 15px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
 }
 
 .color-actions {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
   display: flex;
-  gap: 8px;
+  gap: 7px;
 }
 
 .color-actions button {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
   border: none;
-  background: #f5f5f5;
-  padding: 8px;
+  background: rgba(255, 255, 255, 0.6);
   border-radius: 8px;
+  color: #242424;
   cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .color-actions button:hover {
-  background: #ffe2d9;
+  background: white;
+  transform: translateY(-2px);
+}
+
+.color-actions button:focus-visible {
+  outline: 2px solid #6c63ff;
+  outline-offset: 2px;
 }
 
 @media (max-width: 800px) {

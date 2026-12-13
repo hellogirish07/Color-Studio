@@ -19,6 +19,7 @@ import LivePreview from "./LivePreview.vue";
 import PaletteHistory from "./PaletteHistory.vue";
 import SharePalette from "./SharePalette.vue";
 import CSSExport from "./CSSExport.vue";
+import ColorEditor from "./ColorEditor.vue";
 
 const showSharePanel = ref(false);
 const showCSSExport = ref(false);
@@ -81,6 +82,7 @@ function loadSharedPalette() {
 const colors = ref([]);
 const lockedColors = ref([]);
 const paletteType = ref("Random");
+const editingColorIndex = ref(null);
 
 const backgroundStyle = computed(() => ({
   "--palette-color-1": colors.value[0] || "#ff6b4a",
@@ -235,6 +237,35 @@ function toggleLock(index) {
   }
 }
 
+function editColor(index) {
+  editingColorIndex.value = index;
+}
+
+function cancelColorEdit() {
+  editingColorIndex.value = null;
+}
+
+function applyColorEdit({ hue, saturation, lightness, unchanged }) {
+  const index = editingColorIndex.value;
+
+  if (index === null || !colors.value[index]) {
+    return;
+  }
+
+  const editedColor = unchanged
+    ? colors.value[index]
+    : hslToHex(hue, saturation, lightness);
+
+  if (colors.value[index] !== editedColor) {
+    colors.value = colors.value.map((color, colorIndex) =>
+      colorIndex === index ? editedColor : color,
+    );
+    saveHistory();
+  }
+
+  cancelColorEdit();
+}
+
 // copy color to clipboard
 async function copyColor(color) {
   await navigator.clipboard.writeText(color);
@@ -258,7 +289,8 @@ function handleKeyboard(event) {
   if (
     event.code === "Space" &&
     event.target.tagName !== "INPUT" &&
-    event.target.tagName !== "TEXTAREA"
+    event.target.tagName !== "TEXTAREA" &&
+    event.target.tagName !== "BUTTON"
   ) {
     event.preventDefault();
     generatePalette();
@@ -448,8 +480,16 @@ const handleKeyboardShortcuts = (event) => {
         :locked="lockedColors[index]"
         @toggle-lock="toggleLock(index)"
         @copy="copyColor(color)"
+        @edit="editColor(index)"
       />
     </div>
+
+    <ColorEditor
+      v-if="editingColorIndex !== null"
+      :color="colors[editingColorIndex]"
+      @apply="applyColorEdit"
+      @cancel="cancelColorEdit"
+    />
 
     <PaletteHistory
       :history="history"
