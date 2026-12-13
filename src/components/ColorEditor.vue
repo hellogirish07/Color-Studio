@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { Check, X } from "lucide-vue-next";
-import "./ColorEditor.css";
+import "./css/ColorEditor.css";
 
 const props = defineProps({
   color: {

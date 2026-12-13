@@ -1,6 +1,6 @@
 <script setup>
 import { Copy, X } from "lucide-vue-next";
-import "./CSSExport.css";
+import "./css/CSSExport.css";
 
 defineProps({
   colors: {

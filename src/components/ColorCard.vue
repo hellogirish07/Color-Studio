@@ -1,7 +1,7 @@
 
 <script setup>
 import { Lock, Unlock, Copy, Pencil } from "lucide-vue-next";
-import "./ColorCard.css";
+import "./css/ColorCard.css";
 
 defineProps({
   color: String,

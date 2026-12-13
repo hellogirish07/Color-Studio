@@ -1,6 +1,6 @@
 <script setup>
 import { History as HistoryIcon, Redo2, Undo2 } from "lucide-vue-next";
-import "./PaletteHistory.css";
+import "./css/PaletteHistory.css";
 
 defineProps({
   history: {

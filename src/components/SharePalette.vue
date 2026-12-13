@@ -1,6 +1,6 @@
 <script setup>
 import { Copy, Facebook, MessageCircle, Send, X } from "lucide-vue-next";
-import "./SharePalette.css";
+import "./css/SharePalette.css";
 
 const props = defineProps({
   open: {
